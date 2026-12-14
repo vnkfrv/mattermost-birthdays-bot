@@ -1,0 +1,18 @@
+services:
+  birthday-bot:
+    image: mm-birthdaybot-nikiforov:latest
+    build:
+      context: .
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+        PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-pypi.org}
+    container_name: mm-birthdaybot-nikiforov
+    restart: unless-stopped
+    env_file:
+      - .env
+    # левая часть — порт хоста (8082 свободен), правая — BUTTON_PORT внутри контейнера
+    ports:
+      - "8082:8081"
+    # БД переживает пересоздание контейнера
+    volumes:
+      - ./data:/app/data

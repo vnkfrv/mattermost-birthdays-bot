@@ -1,0 +1,16 @@
+# В образ идёт только код. Настройки передаются при запуске (env_file), база — томом ./data.
+.*
+**/__pycache__/
+*.pyc
+data/
+*.db
+*.db-wal
+*.db-shm
+archive/
+*.tar
+*.tar.gz
+*.md
+Dockerfile
+docker-compose.yml
+*.db.lock
+tests/
